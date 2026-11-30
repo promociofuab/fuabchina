@@ -1,6 +1,6 @@
 name: Deploy
 
-# Branca dev  -> DreamHost (entorn de proves)
+# Branca dev  -> Hetzner  (entorn de proves, china.fuab.cc)
 # Branca main -> Tencent   (producció)
 on:
   push:
@@ -12,30 +12,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Entorn de proves (DreamHost)
-  deploy-dreamhost:
+  # Entorn de proves (Hetzner, china.fuab.cc): Nginx -> Caddy
+  # La clau DEV_SSH_KEY està restringida al servidor amb rrsync:
+  # només pot sincronitzar dins /srv/fuab-china-dev/.
+  deploy-dev:
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
-      DEPLOY_PATH: ~/fuabchina.enricpineda.cat/
+      DEV_HOST: 204.168.239.100
+      DEV_USER: fuabdeploy
+      # Empremta fixada del servidor (sortida final de deploy/setup-dev.sh)
+      DEV_HOST_KEY: "204.168.239.100 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMoIYXPusyl5qWWceY9UeGkFh+j5DjoUzrtnYyMTTI3w"
     steps:
       - uses: actions/checkout@v4
 
       - name: Configura SSH
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.DH_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H ${{ secrets.DH_HOST }} >> ~/.ssh/known_hosts
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s
+' "${{ secrets.DEV_SSH_KEY }}" > ~/.ssh/dev_key
+          chmod 600 ~/.ssh/dev_key
+          echo "$DEV_HOST_KEY" > ~/.ssh/known_hosts
 
       - name: Sincronitza amb rsync
         run: |
-          rsync -avz --delete \
-            --exclude '.git*' \
-            --exclude '.github/' \
-            --exclude 'README.md' \
-            --exclude '.DS_Store' \
-            ./ ${{ secrets.DH_USER }}@${{ secrets.DH_HOST }}:${{ env.DEPLOY_PATH }}
+          rsync -rlvz --delete --checksum             --chmod=D755,F644             --exclude '.git*'             --exclude '.github/'             --exclude '/deploy/'             --exclude '.htaccess'             --exclude 'README.md'             --exclude '.DS_Store'             -e "ssh -i ~/.ssh/dev_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"             ./ "$DEV_USER@$DEV_HOST:./"
+
+      - name: Comprova que la web respon
+        run: |
+          for url in https://china.fuab.cc/ https://china.fuab.cc/studyabroad/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url")
+            echo "$url -> HTTP $code"
+            test "$code" = "200"
+          done
+
+      - name: Esborra la clau
+        if: always()
+        run: rm -f ~/.ssh/dev_key
 
   # Servidor definitiu (VPS Ubuntu + Caddy)
   # La clau PROD_SSH_KEY està restringida al servidor amb rrsync:

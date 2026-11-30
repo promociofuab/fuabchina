@@ -1,0 +1,45 @@
+# Regles comunes de la web FUAB China (equivalent del .htaccess d'Apache).
+# S'importen des del Caddyfile de cada entorn:  import /etc/caddy/fuab-rules.caddy
+#
+#   /studyabroad/     -> serveix studyabroad.html
+#   /studyabroad      -> 301 a /studyabroad/
+#   /studyabroad.html -> 301 a /studyabroad/
+#   /index.html       -> 301 a /
+
+encode zstd gzip
+
+# No serveixis fitxers ocults (.htaccess, .git...)
+@hidden path */.*
+respond @hidden 404
+
+route {
+	# 1. Adreces antigues .html -> versió neta
+	redir /index.html / 301
+
+	@html path_regexp html ^/([^/]+)\.html$
+	redir @html /{re.html.1}/ 301
+
+	# 2. Afegeix la barra final si existeix la pàgina .html
+	@noslash {
+		path_regexp ^/[^/.]+$
+		file {path}.html
+	}
+	redir @noslash {path}/ 301
+
+	# 3. Recursos relatius demanats des d'una URL neta:
+	#    /studyabroad/css/style.css -> /css/style.css
+	@assets {
+		path_regexp asset ^/[^/]+/((?:css|img|js)/.+)$
+		not file
+	}
+	rewrite @assets /{re.asset.1}
+
+	# 4. Serveix /pagina/ amb pagina.html (sense canviar l'adreça visible)
+	@clean {
+		path_regexp ^/[^/.]+/?$
+		file /{http.request.uri.path.0}.html
+	}
+	rewrite @clean /{http.request.uri.path.0}.html
+
+	file_server
+}

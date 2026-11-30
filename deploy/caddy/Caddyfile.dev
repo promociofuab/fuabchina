@@ -1,0 +1,14 @@
+# Entorn de proves (Hetzner, china.fuab.cc).
+# Caddy escolta només a 127.0.0.1:8091; Nginx fa de proxy davant i gestiona el TLS.
+# Es copia al servidor com a /etc/caddy/Caddyfile.
+
+{
+	auto_https off
+	admin localhost:2019
+}
+
+http://:8091 {
+	bind 127.0.0.1
+	root * /srv/fuab-china-dev
+	import /etc/caddy/fuab-rules.caddy
+}

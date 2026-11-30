@@ -7,6 +7,16 @@ i el projecte fa servir [versionat semàntic](https://semver.org/lang/ca/).
 
 ## [Sense publicar]
 
+### Canviat
+- L'entorn de proves (branca `dev`) passa de DreamHost a un servidor de
+  Hetzner (`china.fuab.cc`): Nginx fa de proxy i TLS davant d'un Caddy local.
+
+### Afegit
+- Carpeta `deploy/` amb la configuració del servidor: regles de Caddy
+  equivalents al `.htaccess` (`caddy/fuab-rules.caddy`, reaprofitables a
+  producció), Caddyfile de proves, bloc de Nginx i script d'instal·lació
+  `setup-dev.sh`.
+
 ## [0.2.0] - 2026-11-26
 
 ### Afegit
