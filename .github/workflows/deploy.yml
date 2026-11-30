@@ -30,14 +30,22 @@ jobs:
       - name: Configura SSH
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s
-' "${{ secrets.DEV_SSH_KEY }}" > ~/.ssh/dev_key
+          printf '%s\n' "${{ secrets.DEV_SSH_KEY }}" > ~/.ssh/dev_key
           chmod 600 ~/.ssh/dev_key
           echo "$DEV_HOST_KEY" > ~/.ssh/known_hosts
 
       - name: Sincronitza amb rsync
         run: |
-          rsync -rlvz --delete --checksum             --chmod=D755,F644             --exclude '.git*'             --exclude '.github/'             --exclude '/deploy/'             --exclude '.htaccess'             --exclude 'README.md'             --exclude '.DS_Store'             -e "ssh -i ~/.ssh/dev_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"             ./ "$DEV_USER@$DEV_HOST:./"
+          rsync -rlvz --delete --checksum \
+            --chmod=D755,F644 \
+            --exclude '.git*' \
+            --exclude '.github/' \
+            --exclude '/deploy/' \
+            --exclude '.htaccess' \
+            --exclude 'README.md' \
+            --exclude '.DS_Store' \
+            -e "ssh -i ~/.ssh/dev_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./ "$DEV_USER@$DEV_HOST:./"
 
       - name: Comprova que la web respon
         run: |
