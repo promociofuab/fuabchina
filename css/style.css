@@ -317,8 +317,9 @@ li.puntprincipal {
 
 #menulateral-contacta { width: 100%; padding: 1rem 0; text-align: center; }
 
-/* --- 5b. Landing Study Abroad ------------------------------------------- */
-#hero-studyabroad {
+/* --- 5b. Landings (Study Abroad, Espanyol a Barcelona) ------------------ */
+#hero-studyabroad,
+#hero-espanyol {
     min-height: 60svh;
     display: flex;
     align-items: flex-end;
@@ -327,6 +328,11 @@ li.puntprincipal {
     background:
         linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 85%),
         url(../img/estudiantxines01.jpg) 45% 20% / cover no-repeat;
+}
+#hero-espanyol {
+    background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 85%),
+        url(../img/cconv.jpg) 50% 40% / cover no-repeat;
 }
 .hero-contingut {
     width: min(100%, var(--amplada-max));
@@ -486,6 +492,15 @@ li.puntprincipal {
 }
 .enllac-fletxa::after { content: " →"; }
 .enllac-fletxa:hover { text-decoration: underline; }
+.targeta-descripcio { font-size: var(--fs-text); line-height: 1.6; }
+/* Diversos enllaços al peu d'una targeta (p. ex. CAU i BCE) */
+.enllacos-fletxa {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.enllacos-fletxa .enllac-fletxa { margin-top: 0; }
 
 /* 2. Beneficis per programa */
 .benefici {
@@ -995,8 +1010,9 @@ footer { background-color: var(--negre); color: var(--blanc); }
     #menulateral-principal h2 { font-size: 2.5rem; }
     #menulateral-contacta { order: 1; padding: 0.5rem 0; }
 
-    /* Landing Study Abroad */
-    #hero-studyabroad { min-height: 75svh; padding-block: 6rem; }
+    /* Landings */
+    #hero-studyabroad,
+    #hero-espanyol { min-height: 75svh; padding-block: 6rem; }
     .seccio-landing { padding-block: 8rem; }
 
     /* Camí: els passos en horitzontal, units per una línia */

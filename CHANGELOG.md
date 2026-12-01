@@ -7,15 +7,29 @@ i el projecte fa servir [versionat semàntic](https://semver.org/lang/ca/).
 
 ## [Sense publicar]
 
-### Canviat
-- L'entorn de proves (branca `dev`) passa de DreamHost a un servidor de
-  Hetzner (`china.fuab.cc`): Nginx fa de proxy i TLS davant d'un Caddy local.
+## [0.3.0] - 2026-12-01
 
 ### Afegit
+- Landing dels cursos d'espanyol a Barcelona
+  (`spanish-courses-in-barcelona.html`, URL neta
+  `/spanish-courses-in-barcelona/`), basada en la de Study Abroad: hero amb la
+  imatge `cconv.jpg`, tres programes (cursos generals d'espanyol, preparació
+  universitària CAU i BCE, programes a mida) amb enllaços a UAB Idiomes,
+  beneficis, serveis, camí a Barcelona, testimonis, contacte (camp
+  ocult `estudi` = «idiomes») i preguntes freqüents.
+  Tot el contingut és provisional.
 - Carpeta `deploy/` amb la configuració del servidor: regles de Caddy
   equivalents al `.htaccess` (`caddy/fuab-rules.caddy`, reaprofitables a
   producció), Caddyfile de proves, bloc de Nginx i script d'instal·lació
   `setup-dev.sh`.
+
+### Canviat
+- L'entorn de proves (branca `dev`) passa de DreamHost a un servidor de
+  Hetzner (`china.fuab.cc`): Nginx fa de proxy i TLS davant d'un Caddy local.
+- L'opció 在巴塞罗那学西班牙语 del menú 教育项目 enllaça a
+  `/spanish-courses-in-barcelona/` a totes les pàgines.
+- Els estils del hero de les landings es comparteixen entre
+  `#hero-studyabroad` i `#hero-espanyol`; cada una té la seva imatge de fons.
 
 ## [0.2.0] - 2026-11-26
 
@@ -65,6 +79,7 @@ i el projecte fa servir [versionat semàntic](https://semver.org/lang/ca/).
   QS 2024) i informació sobre la universitat.
 - Fulls d'estil (`css/style.css`), script (`js/index.js`) i imatges.
 
-[Sense publicar]: https://github.com/promociofuab/fuabchina/compare/v0.2.0...HEAD
+[Sense publicar]: https://github.com/promociofuab/fuabchina/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/promociofuab/fuabchina/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/promociofuab/fuabchina/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/promociofuab/fuabchina/releases/tag/v0.1.0
